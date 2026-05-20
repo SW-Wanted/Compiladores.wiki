@@ -1,5 +1,6 @@
 ## Gramática Sintática C Simplificada
 Esta especificação define a gramática sintática livre de contexto para um subconjunto da linguagem C. 
+
 ```ebnf
 <programa> ::= <lista_declaracoes_globais>
 
@@ -18,12 +19,25 @@ Esta especificação define a gramática sintática livre de contexto para um su
 <diretiva_include> ::= <prefixo_include> "<" <nome_ficheiro> ">"
                      | <prefixo_include> "\"" <nome_ficheiro> "\""
 
-<nome_ficheiro> ::= <segmento_nome> "." <extensao>
+<nome_ficheiro> ::= <componente_caminho> <resto_nome_ficheiro>
 
-<segmento_nome> ::= <letra_ou_digito> <resto_segmento_nome>
+<resto_nome_ficheiro> ::= "/" <componente_caminho> <resto_nome_ficheiro>
+                        | "." <extensao>
 
-<resto_segmento_nome> ::= <segmento_nome>
-                        | ε
+<componente_caminho> ::= <segmento_puro>
+                       | "." <ponto_opcional>
+
+<ponto_opcional> ::= "."
+                   | ε
+
+<segmento_puro> ::= <caractere_inicial_nome> <cauda_segmento_opcional>
+
+<caractere_inicial_nome> ::= <letra> | <digito> | "_"
+
+<cauda_segmento_opcional> ::= <caractere_corpo_nome> <cauda_segmento_opcional>
+                            | ε
+
+<caractere_corpo_nome> ::= <caractere_inicial_nome> | "-"
 
 <extensao> ::= "h"
              | "c"
@@ -310,5 +324,4 @@ Esta especificação define a gramática sintática livre de contexto para um su
                     | "U" | "V" | "W" | "X" | "Y" | "Z"
 
 <digito> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
-
 ```

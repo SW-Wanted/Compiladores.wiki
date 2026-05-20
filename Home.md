@@ -1,8 +1,9 @@
-# Gramática
-https://github.com/SW-Wanted/Compiladores/wiki/Grammar
+## Gramática
+### C Grammer
+https://github.com/SW-Wanted/Compiladores/wiki/Grammer
 
-# References
-## C Lexical Grammer
+## References
+### C Lexical Grammer
 https://learn.microsoft.com/en-us/cpp/c-language/lexical-grammar?view=msvc-170
-## Phrase Structure Grammar
+### Phrase Structure Grammar
 https://learn.microsoft.com/en-us/cpp/c-language/phrase-structure-grammar?view=msvc-170

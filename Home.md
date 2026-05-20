@@ -1,6 +1,6 @@
 ## Gramática
 ### C Grammer
-https://github.com/SW-Wanted/Compiladores/wiki/Grammer
+https://github.com/SW-Wanted/Compiladores/wiki/Grammar
 
 ## References
 ### C Lexical Grammer

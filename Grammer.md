@@ -1,4 +1,4 @@
-## Gramática C Simplificada e Fatorada
+## Gramática C Simplificada
 Esta especificação define a gramática sintática livre de contexto para um subconjunto da linguagem C. 
 ```ebnf
 <programa> ::= <lista_declaracoes_globais>

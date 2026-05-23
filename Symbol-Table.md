@@ -72,5 +72,5 @@
 | `TOKEN_COLON` | `79` | `:` | Delimitador de rótulos em blocos condicionais (`case`, `default`) |
 | `TOKEN_HASH` | `80` | `#` | Caractere de controlo para diretivas do compilador |
 | `TOKEN_AMP` | `81` | `&` | Operador unário de endereço em memória |
-| `TOKEN_EOF` | `99` | *N/A* | Sinalizador de Fim de Ficheiro (End of File) |
+| `TOKEN_EOF` | `99` | `\0` | Sinalizador de Fim de Ficheiro (End of File) |
 | `TOKEN_UNKNOWN` | `100` | *N/A* | Caractere ou símbolo inválido rejeitado pelo autómato |

@@ -4,11 +4,11 @@
 
 | Token | Valor Numérico | Descrição Semântica / Padrão Aceite |
 | --- | --- | --- |
-| `TOKEN_IDENTIFIER` | `1` | Identificadores de variáveis, funções, structs e typedefs (ex: `main`, `x`, `count`) |
-| `TOKEN_INT_LITERAL` | `2` | Constantes numéricas inteiras sem ponto decimal (ex: `10`, `42`) |
-| `TOKEN_FLOAT_LITERAL` | `3` | Constantes numéricas reais de ponto flutuante (ex: `3.14`) |
-| `TOKEN_CHAR_LITERAL` | `4` | Constante de caractere único delimitada por plicas (ex: `'a'`, `'\n'`) |
-| `TOKEN_STRING_LITERAL` | `5` | Sequência de caracteres literais delimitada por aspas (ex: `"hello"`) |
+| `TOKEN_IDENTIFIER` | `1` | ex: `main`, `x`, `count` |
+| `TOKEN_INT_LITERAL` | `2` | ex: `10`, `42` |
+| `TOKEN_FLOAT_LITERAL` | `3` | ex: `3.14` |
+| `TOKEN_CHAR_LITERAL` | `4` | ex: `'a'`, `'\n'` |
+| `TOKEN_STRING_LITERAL` | `5` |ex: `"hello"` |
 
 ### 2. Palavras Reservadas (Keywords Estáticas)
 

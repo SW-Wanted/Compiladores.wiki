@@ -1,12 +1,8 @@
 ## Tabela de Símbolos da Linguagem C Simplificada
 
-### Mapeamento de Tokens da Tabela
-
-Abaixo encontra-se a listagem de todas as constantes numéricas (`#define`), os seus respetivos identificadores de token e a descrição semântica do que representam na Tabela de Símbolos.
-
 ### 1. Literais e Identificadores
 
-| Constante (`#define`) | Valor Numérico | Descrição Semântica / Padrão Aceite |
+| Token | Valor Numérico | Descrição Semântica / Padrão Aceite |
 | --- | --- | --- |
 | `TOKEN_IDENTIFIER` | `1` | Identificadores de variáveis, funções, structs e typedefs (ex: `main`, `x`, `count`) |
 | `TOKEN_INT_LITERAL` | `2` | Constantes numéricas inteiras sem ponto decimal (ex: `10`, `42`) |
@@ -16,7 +12,7 @@ Abaixo encontra-se a listagem de todas as constantes numéricas (`#define`), os 
 
 ### 2. Palavras Reservadas (Keywords Estáticas)
 
-| Constante (`#define`) | Valor Numérico | Palavra-Chave Associada no Código |
+| Token | Valor Numérico | Lexema |
 | --- | --- | --- |
 | `TOKEN_INT` | `10` | Tipo de dado primitivo: `int` |
 | `TOKEN_FLOAT` | `11` | Tipo de dado primitivo: `float` |
@@ -33,14 +29,14 @@ Abaixo encontra-se a listagem de todas as constantes numéricas (`#define`), os 
 
 ### 3. Diretivas de Pré-processamento
 
-| Constante (`#define`) | Valor Numérico | Descrição Semântica / Comando |
+| Token | Valor Numérico | Lexema|
 | --- | --- | --- |
 | `TOKEN_INCLUDE` | `22` | Diretiva de inclusão de ficheiros de cabeçalho (`#include`) |
 | `TOKEN_DEFINE` | `23` | Diretiva de substituição de macro/constante (`#define`) |
 
 ### 4. Operadores Aritméticos, Relacionais e Lógicos
 
-| Constante (`#define`) | Valor Numérico | Símbolo Gráfico Operacional | Descrição do Operador |
+| Token | Valor Numérico | Lexema| Descrição do Operador |
 | --- | --- | --- | --- |
 | `TOKEN_PLUS` | `30` | `+` | Adição aritmética |
 | `TOKEN_MINUS` | `31` | `-` | Subtração aritmética |
@@ -62,7 +58,7 @@ Abaixo encontra-se a listagem de todas as constantes numéricas (`#define`), os 
 
 ### 5. Delimitadores, Pontuação e Estado Global
 
-| Constante (`#define`) | Valor Numérico | Símbolo Gráfico | Contexto de Utilização Sintática |
+| Token | Valor Numérico | Lexema | Contexto de Utilização Sintática |
 | --- | --- | --- | --- |
 | `TOKEN_LPAREN` | `70` | `(` | Delimitador de expressões e parâmetros de funções |
 | `TOKEN_RPAREN` | `71` | `)` | Fecho de expressões e parâmetros de funções |

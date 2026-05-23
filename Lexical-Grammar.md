@@ -1,10 +1,10 @@
 ## Tabela de Símbolos da Linguagem C Simplificada
 
-### 3. Mapeamento de Tokens da Tabela
+### Mapeamento de Tokens da Tabela
 
 Abaixo encontra-se a listagem de todas as constantes numéricas (`#define`), os seus respetivos identificadores de token e a descrição semântica do que representam na Tabela de Símbolos.
 
-### 3.1. Literais e Identificadores
+### 1. Literais e Identificadores
 
 | Constante (`#define`) | Valor Numérico | Descrição Semântica / Padrão Aceite |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Abaixo encontra-se a listagem de todas as constantes numéricas (`#define`), os 
 | `TOKEN_CHAR_LITERAL` | `4` | Constante de caractere único delimitada por plicas (ex: `'a'`, `'\n'`) |
 | `TOKEN_STRING_LITERAL` | `5` | Sequência de caracteres literais delimitada por aspas (ex: `"hello"`) |
 
-### 3.2. Palavras Reservadas (Keywords Estáticas)
+### 2. Palavras Reservadas (Keywords Estáticas)
 
 | Constante (`#define`) | Valor Numérico | Palavra-Chave Associada no Código |
 | --- | --- | --- |
@@ -31,14 +31,14 @@ Abaixo encontra-se a listagem de todas as constantes numéricas (`#define`), os 
 | `TOKEN_STRUCT` | `20` | Definição de estrutura de dados composta: `struct` |
 | `TOKEN_TYPEDEF` | `21` | Definição de pseudónimo ou novos tipos: `typedef` |
 
-### 3.3. Diretivas de Pré-processamento
+### 3. Diretivas de Pré-processamento
 
 | Constante (`#define`) | Valor Numérico | Descrição Semântica / Comando |
 | --- | --- | --- |
 | `TOKEN_INCLUDE` | `22` | Diretiva de inclusão de ficheiros de cabeçalho (`#include`) |
 | `TOKEN_DEFINE` | `23` | Diretiva de substituição de macro/constante (`#define`) |
 
-### 3.4. Operadores Aritméticos, Relacionais e Lógicos
+### 4. Operadores Aritméticos, Relacionais e Lógicos
 
 | Constante (`#define`) | Valor Numérico | Símbolo Gráfico Operacional | Descrição do Operador |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Abaixo encontra-se a listagem de todas as constantes numéricas (`#define`), os 
 | `TOKEN_PLUS_ASSIGN` | `61` | `+=` | Atribuição composta com adição |
 | `TOKEN_MINUS_ASSIGN` | `62` | `-=` | Atribuição composta com subtração |
 
-### 3.5. Delimitadores, Pontuação e Estado Global
+### 5. Delimitadores, Pontuação e Estado Global
 
 | Constante (`#define`) | Valor Numérico | Símbolo Gráfico | Contexto de Utilização Sintática |
 | --- | --- | --- | --- |

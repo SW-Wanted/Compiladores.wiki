@@ -14,25 +14,25 @@
 
 | Token | Valor Numérico | Lexema |
 | --- | --- | --- |
-| `TOKEN_INT` | `10` | Tipo de dado primitivo: `int` |
-| `TOKEN_FLOAT` | `11` | Tipo de dado primitivo: `float` |
-| `TOKEN_CHAR` | `12` | Tipo de dado primitivo: `char` |
-| `TOKEN_VOID` | `13` | Tipo de dado primitivo: `void` |
-| `TOKEN_IF` | `14` | Comando de fluxo condicional: `if` |
-| `TOKEN_ELSE` | `15` | Comando de fluxo condicional alternativo: `else` |
-| `TOKEN_WHILE` | `16` | Estrutura de repetição: `while` |
-| `TOKEN_FOR` | `17` | Estrutura de repetição preditiva: `for` |
-| `TOKEN_DO` | `18` | Estrutura de repetição pós-validada: `do` |
-| `TOKEN_RETURN` | `19` | Instrução de retorno de função: `return` |
-| `TOKEN_STRUCT` | `20` | Definição de estrutura de dados composta: `struct` |
-| `TOKEN_TYPEDEF` | `21` | Definição de pseudónimo ou novos tipos: `typedef` |
+| `TOKEN_INT` | `10` | `int` |
+| `TOKEN_FLOAT` | `11` |`float` |
+| `TOKEN_CHAR` | `12` | `char` |
+| `TOKEN_VOID` | `13` | `void` |
+| `TOKEN_IF` | `14` | `if` |
+| `TOKEN_ELSE` | `15` | `else` |
+| `TOKEN_WHILE` | `16` | `while` |
+| `TOKEN_FOR` | `17` | `for` |
+| `TOKEN_DO` | `18` | `do` |
+| `TOKEN_RETURN` | `19` | `return` |
+| `TOKEN_STRUCT` | `20` | `struct` |
+| `TOKEN_TYPEDEF` | `21` |`typedef` |
 
 ### 3. Diretivas de Pré-processamento
 
 | Token | Valor Numérico | Lexema|
 | --- | --- | --- |
-| `TOKEN_INCLUDE` | `22` | Diretiva de inclusão de ficheiros de cabeçalho (`#include`) |
-| `TOKEN_DEFINE` | `23` | Diretiva de substituição de macro/constante (`#define`) |
+| `TOKEN_INCLUDE` | `22` | `#include` |
+| `TOKEN_DEFINE` | `23` | `#define` |
 
 ### 4. Operadores Aritméticos, Relacionais e Lógicos
 

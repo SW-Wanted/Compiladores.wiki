@@ -80,7 +80,7 @@ TOKEN_AMP       ::= "&"
 
 2.6. Estados Especiais
 TOKEN_EOF       ::= /* Fim do buffer de entrada / Fim do ficheiro */
-TOKEN_UNKNOWN   ::= . /* Qualquer caractere que não case com nenhuma das regras anteriores */
+TOKEN_UNKNOWN   ::= /* Qualquer caractere que não case com nenhuma das regras anteriores */
 
 3. Elementos Descartáveis
 <ESPACOS>             ::= ( " " | "\t" | "\r" | "\n" )+

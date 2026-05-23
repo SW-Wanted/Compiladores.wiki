@@ -12,9 +12,9 @@ Esta especificação define a gramática sintática livre de contexto para um su
                       | <declaracao_typedef>
                       | <declaracao_geral>
 
-<prefixo_include> ::= "#" "include"
+<prefixo_include> ::= TOKEN_INCLUDE
 
-<prefixo_define>  ::= "#" "define"
+<prefixo_define>  ::= TOKEN_DEFINE
 
 <diretiva_include> ::= <prefixo_include> "<" <nome_ficheiro> ">"
                      | <prefixo_include> "\"" <nome_ficheiro> "\""

@@ -30,14 +30,10 @@ Esta especificação define a gramática sintática livre de contexto para um su
 <ponto_opcional> ::= "."
                    | ε
 
-<segmento_puro> ::= <caractere_inicial_nome> <cauda_segmento_opcional>
+<segmento_puro> ::= <simbolo_identificador> <cauda_segmento_opcional>
 
-<caractere_inicial_nome> ::= <letra> | <digito> | "_"
-
-<cauda_segmento_opcional> ::= <caractere_corpo_nome> <cauda_segmento_opcional>
+<cauda_segmento_opcional> ::= <simbolo_identificador> <cauda_segmento_opcional>
                             | ε
-
-<caractere_corpo_nome> ::= <caractere_inicial_nome> | "-"
 
 <extensao> ::= "h"
              | "c"

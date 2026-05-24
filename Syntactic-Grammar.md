@@ -16,18 +16,18 @@ Esta especificação define a gramática sintática livre de contexto para um su
 
 <prefixo_define>  ::= TOKEN_DEFINE
 
-<diretiva_include> ::= <prefixo_include> "<" <nome_ficheiro> ">"
+<diretiva_include> ::= <prefixo_include> TOKEN_LT <nome_ficheiro> TOKEN_GT
                      | <prefixo_include> "\"" <nome_ficheiro> "\""
 
 <nome_ficheiro> ::= <componente_caminho> <resto_nome_ficheiro>
 
-<resto_nome_ficheiro> ::= "/" <componente_caminho> <resto_nome_ficheiro>
+<resto_nome_ficheiro> ::= TOKEN_SLASH <componente_caminho> <resto_nome_ficheiro>
                         | "." <extensao>
 
 <componente_caminho> ::= <segmento_puro>
-                       | "." <ponto_opcional>
+                       | TOKEN_DOT <ponto_opcional>
 
-<ponto_opcional> ::= "."
+<ponto_opcional> ::= TOKEN_DOT
                    | ε
 
 <segmento_puro> ::= <simbolo_identificador> <cauda_segmento_opcional>
@@ -48,11 +48,11 @@ Esta especificação define a gramática sintática livre de contexto para um su
                  | <literal_string>
                  | <identificador>
 
-<especificador_tipo> ::= "int"
-                       | "float"
-                       | "char"
-                       | "void"
-                       | "struct" <nome_ou_corpo_struct>
+<especificador_tipo> ::= TOKEN_INT
+                       | TOKEN_FLOAT
+                       | TOKEN_CHAR
+                       | TOKEN_VOID
+                       | TOKEN_STRUCT <nome_ou_corpo_struct>
                        | "union"  <nome_ou_corpo_union>
 
 <nome_ou_corpo_struct> ::= <identificador> <corpo_campos_opcional>
@@ -71,42 +71,42 @@ Esta especificação define a gramática sintática livre de contexto para um su
 <resto_lista_campos> ::= <lista_campos>
                        | ε
 
-<campo> ::= <especificador_tipo> <lista_declaradores_campo> ";"
+<campo> ::= <especificador_tipo> <lista_declaradores_campo> TOKEN_SEMICOLON
 
 <lista_declaradores_campo> ::= <asteriscos> <identificador> <sufixo_array_opcional> <mais_declaradores_campo>
 
-<mais_declaradores_campo> ::= "," <asteriscos> <identificador> <sufixo_array_opcional> <mais_declaradores_campo>
+<mais_declaradores_campo> ::= TOKEN_COMMA <asteriscos> <identificador> <sufixo_array_opcional> <mais_declaradores_campo>
                             | ε
 
 <declaracao_typedef> ::= "typedef" <especificador_tipo> <asteriscos> <identificador> <sufixo_array_opcional> ";"
 
 <declaracao_geral> ::= <especificador_tipo> <resto_declaracao_geral>
 
-<resto_declaracao_geral> ::= ";"
+<resto_declaracao_geral> ::= TOKEN_SEMICOLON
                            | <asteriscos> <identificador> <cauda_declaracao_geral>
 
-<cauda_declaracao_geral> ::= "(" <parametros_opcionais> ")" <bloco>
+<cauda_declaracao_geral> ::= TOKEN_LPAREN <parametros_opcionais> TOKEN_RPAREN <bloco>
                            | <sufixo_array_opcional> <inicializacao_opcional> <mais_declaradores> ";"
 
-<asteriscos> ::= "*" <asteriscos>
+<asteriscos> ::= TOKEN_STAR <asteriscos>
                | ε
 
-<sufixo_array_opcional> ::= "[" <expressao> "]" <sufixo_array_opcional>
+<sufixo_array_opcional> ::= TOKEN_LBRACKET <expressao> TOKEN_RBRACKET <sufixo_array_opcional>
                           | ε
 
-<inicializacao_opcional> ::= "=" <expressao>
+<inicializacao_opcional> ::= TOKEN_ASSIGN <expressao>
                            | ε
 
-<mais_declaradores> ::= "," <asteriscos> <identificador> <sufixo_array_opcional> <inicializacao_opcional> <mais_declaradores>
+<mais_declaradores> ::= TOKEN_COMMA <asteriscos> <identificador> <sufixo_array_opcional> <inicializacao_opcional> <mais_declaradores>
                       | ε
 
-<parametros_opcionais> ::= "void"
+<parametros_opcionais> ::= TOKEN_VOID
                          | <lista_parametros>
                          | ε
 
 <lista_parametros> ::= <parametro> <mais_parametros>
 
-<mais_parametros> ::= "," <parametro> <mais_parametros>
+<mais_parametros> ::= TOKEN_COMMA <parametro> <mais_parametros>
                     | ε
 
 <parametro> ::= <especificador_tipo> <resto_parametro>
@@ -114,7 +114,7 @@ Esta especificação define a gramática sintática livre de contexto para um su
 <resto_parametro> ::= <asteriscos> <identificador> <sufixo_array_opcional>
                     | ε
 
-<bloco> ::= "{" <lista_itens_bloco> "}"
+<bloco> ::= TOKEN_LBRACE <lista_itens_bloco> TOKEN_RBRACE
 
 <lista_itens_bloco> ::= <item_bloco> <lista_itens_bloco>
                       | ε
@@ -122,12 +122,12 @@ Esta especificação define a gramática sintática livre de contexto para um su
 <item_bloco> ::= <declaracao_variavel_local>
                | <instrucao>
 
-<declaracao_variavel_local> ::= <especificador_tipo> <asteriscos> <identificador> <sufixo_array_opcional> <inicializacao_opcional> <mais_declaradores> ";"
+<declaracao_variavel_local> ::= <especificador_tipo> <asteriscos> <identificador> <sufixo_array_opcional> <inicializacao_opcional> <mais_declaradores> TOKEN_SEMICOLON
 
 <instrucao> ::= <instrucao_simples>
               | <instrucao_if>
               | <bloco>
-              | ";"
+              | TOKEN_SEMICOLON
 
 <instrucao_simples> ::= <instrucao_expressao>
                       | <instrucao_switch>
@@ -135,23 +135,23 @@ Esta especificação define a gramática sintática livre de contexto para um su
                       | <instrucao_break>
                       | <instrucao_continue>
 
-<instrucao_expressao> ::= <expressao> ";"
+<instrucao_expressao> ::= <expressao> TOKEN_SEMICOLON
 
-<cabeca_if>     ::= "if" "(" <expressao> ")"
-<cabeca_while>  ::= "while" "(" <expressao> ")"
-<cabeca_for>    ::= "for" "(" <expressao_opcional> ";" <expressao_opcional> ";" <expressao_opcional> ")"
-<cabeca_switch> ::= "switch" "(" <expressao> ")"
+<cabeca_if>     ::= "if" TOKEN_LPAREN <expressao> TOKEN_RPAREN
+<cabeca_while>  ::= "while" TOKEN_LPAREN <expressao> TOKEN_RPAREN
+<cabeca_for>    ::= "for" TOKEN_LPAREN <expressao_opcional> TOKEN_SEMICOLON <expressao_opcional> TOKEN_SEMICOLON <expressao_opcional> TOKEN_RPAREN
+<cabeca_switch> ::= "switch" TOKEN_LPAREN <expressao> TOKEN_RPAREN
 
 <instrucao_if> ::= <instrucao_aberta>
                  | <instrucao_fechada>
 
-<instrucao_fechada> ::= <cabeca_if> <instrucao_fechada> "else" <instrucao_fechada>
+<instrucao_fechada> ::= <cabeca_if> <instrucao_fechada> TOKEN_ELSE <instrucao_fechada>
                       | <cabeca_while> <instrucao_fechada>
-                      | "do" <instrucao_fechada> <cabeca_while> ";"
+                      | "do" <instrucao_fechada> <cabeca_while> TOKEN_SEMICOLON
                       | <cabeca_for> <instrucao_fechada>
                       | <instrucao_simples>
                       | <bloco>
-                      | ";"
+                      | TOKEN_SEMICOLON
 
 <instrucao_aberta> ::= <cabeca_if> <instrucao>
                      | <cabeca_if> <instrucao_fechada> "else" <instrucao_aberta>
@@ -242,7 +242,7 @@ Esta especificação define a gramática sintática livre de contexto para um su
                | "[" <expressao> "]" <pos_fixo_r>
                | "." <identificador> <pos_fixo_r>
                | "->" <identificador> <pos_fixo_r>
-               | "(" <argumentos_opcionais> ")" <pos_fixo_r>
+               | "(" <argumentos_opcionais> TOKEN_RPAREN <pos_fixo_r>
                | ε
 
 <primario> ::= <identificador>
@@ -250,7 +250,7 @@ Esta especificação define a gramática sintática livre de contexto para um su
              | <literal_real>
              | <literal_char>
              | <literal_string>
-             | "(" <expressao> ")"
+             | "(" <expressao> TOKEN_RPAREN
 
 <argumentos_opcionais> ::= <lista_argumentos>
                          | ε

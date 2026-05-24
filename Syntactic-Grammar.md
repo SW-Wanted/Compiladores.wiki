@@ -142,6 +142,9 @@ Esta especificação define a gramática sintática livre de contexto para um su
 <atribuicao_r> ::= TOKEN_ASSIGN <atribuicao>
                  | TOKEN_PLUS_ASSIGN <atribuicao>
                  | TOKEN_MINUS_ASSIGN <atribuicao>
+                 | TOKEN_STAR_ASSIGN <atribuicao>
+                 | TOKEN_SLASH_ASSIGN <atribuicao>
+                 | TOKEN_PERCENT_ASSIGN <atribuicao>
                  | ε
 
 <logico_ou> ::= <logico_e> <logico_ou_r>

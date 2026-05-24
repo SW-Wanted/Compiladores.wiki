@@ -1,5 +1,5 @@
 ## Gramática Sintática C Simplificada
-Esta especificação define a gramática sintática livre de contexto para um subconjunto da linguagem C. 
+Esta especificação define a gramática sintática livre de contexto para um subconjunto da linguagem C. Consulte a [Tabela de Símbolos](https://github.com/SW-Wanted/Compiladores/wiki/Symbol-Table) para ver o conteúdo dos tokens.
 
 ```ebnf
 <programa> ::= <lista_declaracoes_globais> TOKEN_EOF

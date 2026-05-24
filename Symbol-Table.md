@@ -55,6 +55,9 @@
 | `TOKEN_ASSIGN` | `60` | `=` | Atribuição de valor padrão |
 | `TOKEN_PLUS_ASSIGN` | `61` | `+=` | Atribuição composta com adição |
 | `TOKEN_MINUS_ASSIGN` | `62` | `-=` | Atribuição composta com subtração |
+| `TOKEN_STAR_ASSIGN` | `63` | `*=` | Atribuição composta com multiplicação |
+| `TOKEN_SLASH_ASSIGN` | `64` | `/=` | Atribuição composta com divisão |
+| `TOKEN_PERCENT_ASSIGN` | `65` | `%=` | Atribuição composta com resto da divisão inteira |
 
 ### 5. Delimitadores, Pontuação e Estado Global
 

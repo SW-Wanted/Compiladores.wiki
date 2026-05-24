@@ -31,8 +31,8 @@
 
 | Token | Valor Numérico | Lexema|
 | --- | --- | --- |
-| `TOKEN_INCLUDE` | `22` | `#include` |
-| `TOKEN_DEFINE` | `23` | `#define` |
+| `TOKEN_INCLUDE` | `22` | `include` |
+| `TOKEN_DEFINE` | `23` | `define` |
 
 ### 4. Operadores Aritméticos, Relacionais e Lógicos
 

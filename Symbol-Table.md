@@ -43,6 +43,8 @@
 | `TOKEN_STAR` | `32` | `*` | Multiplicação ou operador de desreferenciação de ponteiro |
 | `TOKEN_SLASH` | `33` | `/` | Divisão aritmética inteira/real |
 | `TOKEN_PERCENT` | `34` | `%` | Resto da divisão inteira (módulo) |
+| `TOKEN_PLUS_PLUS` | `35` | `++` | Incremento unário pré-fixado ou pós-fixado |
+| `TOKEN_MINUS_MINUS` | `36` | `--` | Decremento unário pré-fixado ou pós-fixado |
 | `TOKEN_EQ` | `40` | `==` | Comparação relacional de igualdade |
 | `TOKEN_NEQ` | `41` | `!=` | Comparação relacional de diferença |
 | `TOKEN_LT` | `42` | `<` | Comparação relacional: menor que |

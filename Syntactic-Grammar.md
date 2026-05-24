@@ -12,8 +12,11 @@ Esta especificação define a gramática sintática livre de contexto para um su
                       | <declaracao_typedef>
                       | <declaracao_geral>
 
-<diretiva_include> ::= TOKEN_INCLUDE TOKEN_LT <nome_ficheiro> TOKEN_GT
-                     | TOKEN_INCLUDE TOKEN_STRING_LITERAL
+<prefixo_include> ::= TOKEN_HASH TOKEN_INCLUDE
+<prefixo_define> ::= TOKEN_HASH TOKEN_DEFINE
+
+<diretiva_include> ::= <prefixo_include> TOKEN_LT <nome_ficheiro> TOKEN_GT
+                     | <prefixo_include> TOKEN_STRING_LITERAL
 
 <nome_ficheiro> ::= TOKEN_IDENTIFIER <resto_nome_ficheiro>
 
@@ -22,7 +25,7 @@ Esta especificação define a gramática sintática livre de contexto para um su
 
 <extensao> ::= TOKEN_IDENTIFIER
 
-<diretiva_define> ::= TOKEN_DEFINE TOKEN_IDENTIFIER <resto_define>
+<diretiva_define> ::= <prefixo_define> TOKEN_IDENTIFIER <resto_define>
 
 <resto_define> ::= <valor_define>
                  | ε

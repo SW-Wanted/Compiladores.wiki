@@ -1,18 +1,16 @@
-# 📚 Documentação
+# 📚 Documentação do Compilador
+## 📐 Especificações do Compilador
 
-Bem-vindo à central de especificações formais do nosso compilador! 🚀 Esta secção reúne toda a fundamentação teórica e as regras sintáticas que governam o subconjunto da linguagem **C-Simplificado**, servindo como o manual de orientação para o desenvolvimento do `parser.c` e do `lexer.c`. 🛠️
+Nesta secção encontras a definição formal dos componentes estruturais do compilador:
 
----
-
-## 📐 Gramática do Compilador
-
-Nesta página encontras a definição formal da nossa gramática livre de contexto, fatorada e estruturada para análise preditiva descendente:
-
-* 📑 **[C Grammar (Gramática Sintática)](https://github.com/SW-Wanted/Compiladores/wiki/Syntactic-Grammar):** Especificação completa em formato EBNF contendo todas as produções de programas, declarações, instruções de fluxo de controlo (`if`, `for`, `while`) e a árvore de precedência de expressões.
+* 📋 **[Symbol Table (Tabela de Símbolos)](https://github.com/SW-Wanted/Compiladores/wiki/Symbol-Table):** O dicionário oficial de tokens do compilador. Contém o mapeamento exato de todas as constantes de macro (ex: `TOKEN_INT`, `TOKEN_ASSIGN`), palavras reservadas, operadores, delimitadores e a estrutura de dados utilizada para o varrimento de lexemas.
+* 📑 **[Syntactic Grammar (Gramática Sintática)](https://github.com/SW-Wanted/Compiladores/wiki/Syntactic-Grammar):** A especificação formal livre de contexto em formato EBNF. Define todas as produções estruturais do programa, regras de escopo local/global, declarações de funções e a árvore hierárquica de precedência de expressões para análise preditiva descendente LL(1).
 
 ---
 
-## 📖 Referências Teóricas e Padrões
-O desenho do nosso compilador alinha-se com as especificações industriais e os padrões clássicos da arquitetura do C da Microsoft e da norma ANSI:
-* 🔍 **[C Lexical Grammar (Microsoft Learn)](https://learn.microsoft.com/en-us/cpp/c-language/lexical-grammar?view=msvc-170):** Padrão de tokenização utilizado como base para mapear literais, identificadores, palavras reservadas e os operadores do nosso analisador léxico.
-* 🧠 **[Phrase Structure Grammar (Microsoft Learn)](https://learn.microsoft.com/en-us/cpp/c-language/phrase-structure-grammar?view=msvc-170):** Referência de diagramas sintáticos e regras de derivação de frases estruturais que serviram de fundação para a nossa fatoração à esquerda.
+## 📖 Referências
+
+O desenho e a tokenização do nosso compilador alinham-se com as especificações industriais e as convenções clássicas da arquitetura do C moderno (padrões ANSI/Microsoft):
+
+* 🔍 **[C Lexical Grammar (Microsoft Learn)](https://learn.microsoft.com/en-us/cpp/c-language/lexical-grammar?view=msvc-170):** Referência de padrões de tokenização utilizada como base para estruturar as expressões regulares de literais, identificadores e comentários do nosso analisador léxico.
+* 🧠 **[Phrase Structure Grammar (Microsoft Learn)](https://learn.microsoft.com/en-us/cpp/c-language/phrase-structure-grammar?view=msvc-170):** Documentação de diagramas sintáticos e regras de derivação de blocos que serviram de fundação teórica para aplicar a nossa fatoração à esquerda e eliminação de recursão à esquerda.
